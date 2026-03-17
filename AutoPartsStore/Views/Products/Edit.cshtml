@@ -1,0 +1,119 @@
+@model AutoPartsStore.Models.Product
+
+@{
+    ViewData["Title"] = "Редактиране: " + Model.Name;
+}
+
+<nav aria-label="breadcrumb" class="mb-4 anim-fade-down">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index"><i class="bi bi-grid me-1"></i>Авточасти</a></li>
+        <li class="breadcrumb-item"><a asp-action="Details" asp-route-id="@Model.Id">@Model.Name</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Редактиране</li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center anim-fade-up">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-header" style="background: linear-gradient(135deg, var(--color-primary), #1a4a9e) !important;">
+                <h4 class="mb-0 text-white fw-bold">
+                    <i class="bi bi-pencil-square me-2"></i>Редактиране на авточаст
+                </h4>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Edit" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3" role="alert"></div>
+                    <input type="hidden" asp-for="Id" />
+
+                    @* Наименование *@
+                    <div class="mb-4">
+                        <label asp-for="Name" class="form-label">
+                            <i class="bi bi-tag me-1 text-primary"></i>Наименование <span class="text-danger">*</span>
+                        </label>
+                        <input asp-for="Name" class="form-control" />
+                        <span asp-validation-for="Name" class="text-danger small"></span>
+                    </div>
+
+                    @* Категория, Цена, Наличност *@
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label asp-for="Category" class="form-label">
+                                <i class="bi bi-folder me-1 text-primary"></i>Категория
+                            </label>
+                            <input asp-for="Category" class="form-control" />
+                            <span asp-validation-for="Category" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-3">
+                            <label asp-for="Price" class="form-label">
+                                <i class="bi bi-currency-euro me-1 text-success"></i>Цена <span class="text-danger">*</span>
+                            </label>
+                            <input asp-for="Price" class="form-control" type="number" step="0.01" min="0" />
+                            <span asp-validation-for="Price" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-3">
+                            <label asp-for="StockQuantity" class="form-label">
+                                <i class="bi bi-boxes me-1 text-primary"></i>Наличност <span class="text-danger">*</span>
+                            </label>
+                            <input asp-for="StockQuantity" class="form-control" type="number" min="0" />
+                            <span asp-validation-for="StockQuantity" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    @* Описание *@
+                    <div class="mb-4">
+                        <label asp-for="Description" class="form-label">
+                            <i class="bi bi-file-text me-1 text-primary"></i>Описание на продукта
+                        </label>
+                        <textarea asp-for="Description" class="form-control" rows="5"></textarea>
+                        <span asp-validation-for="Description" class="text-danger small"></span>
+                    </div>
+
+                    @* Снимка *@
+                    <div class="mb-4">
+                        <label asp-for="ImageFile" class="form-label">
+                            <i class="bi bi-image me-1 text-primary"></i>Смяна на снимката
+                        </label>
+                        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                        {
+                            <div class="mb-2 d-flex align-items-center gap-3">
+                                <img src="~/@Model.ImageUrl" alt="Текуща снимка"
+                                     class="rounded-2 border" style="height: 90px; width: 90px; object-fit: cover;" />
+                                <span class="form-text text-muted">Текуща снимка. Качете нова, за да я замените.</span>
+                            </div>
+                        }
+                        <input type="hidden" asp-for="ImageUrl" />
+                        <input asp-for="ImageFile" class="form-control" type="file" accept="image/*" />
+                        <div class="form-text">Оставете празно, за да запазите текущата снимка.</div>
+                        <span asp-validation-for="ImageFile" class="text-danger small"></span>
+                    </div>
+
+                    @* Ръководство за смяна *@
+                    <div class="mb-4">
+                        <label asp-for="RepairGuide" class="form-label">
+                            <i class="bi bi-wrench-adjustable me-1" style="color: var(--color-accent);"></i>Ръководство за смяна
+                        </label>
+                        <textarea asp-for="RepairGuide" class="form-control" rows="9"></textarea>
+                        <div class="form-text">
+                            <i class="bi bi-lightbulb text-warning me-1"></i>
+                            Всяка стъпка на отделен ред — ще бъдат показани като номерирани стъпки в продуктовата страница.
+                        </div>
+                        <span asp-validation-for="RepairGuide" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex gap-2 pt-2" style="border-top: 1px solid var(--color-border);">
+                        <button type="submit" class="btn btn-warning px-4 text-white fw-semibold">
+                            <i class="bi bi-check-lg me-2"></i>Запази промените
+                        </button>
+                        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">
+                            <i class="bi bi-x me-1"></i>Отказ
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,201 @@
+@model AutoPartsStore.Models.ViewModels.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Административен дашборд";
+    var eur = new System.Globalization.CultureInfo("de-DE");
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h2 fw-bold mb-0">📊 Административен дашборд</h1>
+        <p class="text-muted small mb-0">Обобщен преглед на магазина в реално време</p>
+    </div>
+    <a asp-controller="Orders" asp-action="Index" class="btn btn-outline-primary">
+        Всички поръчки →
+    </a>
+</div>
+
+@* ===== МЕТРИКИ — ред карти ===== *@
+<div class="row g-4 mb-4">
+
+    @* Обща приходност *@
+    <div class="col-sm-6 col-xl-3">
+        <div class="metric-card card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <p class="metric-label">Обща приходност</p>
+                        <p class="metric-value text-success">@Model.TotalRevenue.ToString("C", eur)</p>
+                        <p class="metric-sub text-muted">от всички поръчки</p>
+                    </div>
+                    <div class="metric-icon bg-success-subtle text-success">💰</div>
+                </div>
+                <div class="mt-2 pt-2 border-top">
+                    <span class="text-muted small">Завършени: </span>
+                    <span class="fw-semibold small text-success">@Model.CompletedRevenue.ToString("C", eur)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* Общо поръчки *@
+    <div class="col-sm-6 col-xl-3">
+        <div class="metric-card card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <p class="metric-label">Общо поръчки</p>
+                        <p class="metric-value text-primary">@Model.TotalOrdersCount</p>
+                        <p class="metric-sub text-muted">всички времена</p>
+                    </div>
+                    <div class="metric-icon bg-primary-subtle text-primary">📦</div>
+                </div>
+                <div class="mt-2 pt-2 border-top">
+                    <a asp-controller="Orders" asp-action="Index" class="small text-decoration-none text-primary">
+                        Виж всички →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* Очакващи поръчки *@
+    <div class="col-sm-6 col-xl-3">
+        <div class="metric-card card h-100 @(Model.PendingOrdersCount > 0 ? "border-warning-subtle" : "")">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <p class="metric-label">Очакващи поръчки</p>
+                        <p class="metric-value @(Model.PendingOrdersCount > 0 ? "text-warning" : "text-muted")">
+                            @Model.PendingOrdersCount
+                        </p>
+                        <p class="metric-sub text-muted">изискват действие</p>
+                    </div>
+                    <div class="metric-icon @(Model.PendingOrdersCount > 0 ? "bg-warning-subtle text-warning" : "bg-secondary-subtle text-secondary")">
+                        ⏳
+                    </div>
+                </div>
+                <div class="mt-2 pt-2 border-top">
+                    @if (Model.PendingOrdersCount > 0)
+                    {
+                        <span class="badge bg-warning text-dark">Изисква внимание</span>
+                    }
+                    else
+                    {
+                        <span class="text-muted small">Всичко е обработено ✓</span>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* Продукти в каталога *@
+    <div class="col-sm-6 col-xl-3">
+        <div class="metric-card card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <p class="metric-label">Продукти в каталога</p>
+                        <p class="metric-value text-info">@Model.TotalProductsCount</p>
+                        <p class="metric-sub text-muted">артикула общо</p>
+                    </div>
+                    <div class="metric-icon bg-info-subtle text-info">🔧</div>
+                </div>
+                <div class="mt-2 pt-2 border-top">
+                    <a asp-controller="Products" asp-action="Create" class="small text-decoration-none text-info">
+                        + Добави нов →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@* ===== ПРОДУКТИ НА ИЗЧЕРПВАНЕ ===== *@
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <div>
+            <h5 class="mb-0 fw-bold">
+                ⚠️ Продукти на изчерпване
+                @if (Model.LowStockProducts.Any())
+                {
+                    <span class="badge bg-danger ms-2">@Model.LowStockProducts.Count</span>
+                }
+            </h5>
+            <p class="text-muted small mb-0">Продукти с наличност ≤ 5 броя</p>
+        </div>
+        <a asp-controller="Products" asp-action="Index" class="btn btn-sm btn-outline-secondary">
+            Целият каталог
+        </a>
+    </div>
+    <div class="card-body p-0">
+        @if (!Model.LowStockProducts.Any())
+        {
+            <div class="text-center py-5">
+                <div class="mb-2" style="font-size: 2.5rem;">✅</div>
+                <p class="text-muted mb-0">Всички продукти имат достатъчна наличност.</p>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-4">Продукт</th>
+                            <th>Категория</th>
+                            <th class="text-center">Наличност</th>
+                            <th class="text-end pe-4">Действие</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var p in Model.LowStockProducts)
+                        {
+                            <tr>
+                                <td class="ps-4">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <img src="~/@(!string.IsNullOrEmpty(p.ImageUrl) ? p.ImageUrl : "images/placeholder.svg")"
+                                             alt="@p.Name"
+                                             class="rounded"
+                                             style="width: 44px; height: 44px; object-fit: cover;">
+                                        <div>
+                                            <div class="fw-semibold">@p.Name</div>
+                                            <div class="text-muted small">@p.Price.ToString("C", eur)</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(p.Category))
+                                    {
+                                        <span class="badge bg-secondary">@p.Category</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted small">—</span>
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    @if (p.StockQuantity == 0)
+                                    {
+                                        <span class="badge bg-danger px-3">Изчерпан</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning text-dark px-3">@p.StockQuantity бр.</span>
+                                    }
+                                </td>
+                                <td class="text-end pe-4">
+                                    <a asp-controller="Products" asp-action="Edit" asp-route-id="@p.Id"
+                                       class="btn btn-sm btn-outline-warning">
+                                        ✏️ Редактирай
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

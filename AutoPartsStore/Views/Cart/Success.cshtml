@@ -1,0 +1,43 @@
+@{
+    ViewData["Title"] = "Успешна поръчка";
+    var orderId = TempData["OrderId"];
+    var orderTotal = TempData["OrderTotal"];
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card border-success shadow">
+            <div class="card-body text-center py-5">
+                <div class="display-1 mb-3">✅</div>
+                <h2 class="text-success">Поръчката е приета!</h2>
+                <p class="text-muted mt-3 mb-1">
+                    Вашата поръчка беше успешно регистрирана.
+                </p>
+
+                @if (orderId != null)
+                {
+                    <p class="mb-1">
+                        <strong>Номер на поръчка:</strong>
+                        <span class="badge bg-dark fs-6">#@orderId</span>
+                    </p>
+                }
+                @if (orderTotal != null)
+                {
+                    <p class="mb-4">
+                        <strong>Платена сума:</strong>
+                        <span class="text-success fw-bold">@orderTotal €</span>
+                    </p>
+                }
+
+                <div class="d-flex gap-2 justify-content-center">
+                    <a asp-controller="Products" asp-action="Index" class="btn btn-primary">
+                        Продължи пазаруването
+                    </a>
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">
+                        Към начало
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

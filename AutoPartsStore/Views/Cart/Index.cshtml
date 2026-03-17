@@ -1,0 +1,113 @@
+@model List<AutoPartsStore.Models.ViewModels.CartItemViewModel>
+
+@{
+    ViewData["Title"] = "Количка";
+    var eur = new System.Globalization.CultureInfo("de-DE");
+}
+
+<h1 class="h2 mb-4">🛒 Вашата количка</h1>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger" role="alert">@TempData["Error"]</div>
+}
+
+@if (Model == null || Model.Count == 0)
+{
+    <div class="text-center py-5">
+        <div class="display-1 mb-3">🛒</div>
+        <h4 class="text-muted">Количката е празна</h4>
+        <a asp-controller="Products" asp-action="Index" class="btn btn-primary mt-3">Разгледай авточастите</a>
+    </div>
+}
+else
+{
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-body p-0">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th class="ps-3">Продукт</th>
+                                <th class="text-center">Цена</th>
+                                <th class="text-center">Количество</th>
+                                <th class="text-center">Общо</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="ps-3">
+                                        <a asp-controller="Products" asp-action="Details" asp-route-id="@item.ProductId"
+                                           class="text-decoration-none fw-semibold">@item.ProductName</a>
+                                    </td>
+                                    <td class="text-center">@item.Price.ToString("C", eur)</td>
+                                    <td class="text-center">
+                                        <span class="badge bg-secondary fs-6">@item.Quantity</span>
+                                    </td>
+                                    <td class="text-center fw-bold text-success">@item.Total.ToString("C", eur)</td>
+                                    <td class="text-end pe-3">
+                                        <form asp-action="RemoveFromCart" method="post" class="d-inline">
+                                            <input type="hidden" name="productId" value="@item.ProductId" />
+                                            <button type="submit" class="btn btn-outline-danger btn-sm">Премахни</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="mt-3">
+                <a asp-controller="Products" asp-action="Index" class="btn btn-outline-secondary">
+                    ← Продължи пазаруването
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-4 mt-4 mt-lg-0">
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">Обобщение</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Брой артикули:</span>
+                        <span>@Model.Sum(i => i.Quantity) бр.</span>
+                    </div>
+                    <hr />
+                    <div class="d-flex justify-content-between fs-5 fw-bold">
+                        <span>Общо:</span>
+                        <span class="text-success">@Model.Sum(i => i.Total).ToString("C", eur)</span>
+                    </div>
+
+                    @if (User.Identity!.IsAuthenticated)
+                    {
+                        <form asp-action="Checkout" method="post" class="mt-3">
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-success btn-lg">
+                                    ✓ Завърши поръчката
+                                </button>
+                            </div>
+                        </form>
+                    }
+                    else
+                    {
+                        <div class="mt-3">
+                            <div class="alert alert-warning py-2 small mb-2">
+                                Трябва да сте влезли, за да направите поръчка.
+                            </div>
+                            <a asp-controller="Account" asp-action="Login"
+                               asp-route-returnUrl="/Cart"
+                               class="btn btn-dark w-100">Вход за поръчка</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+}

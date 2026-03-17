@@ -1,0 +1,117 @@
+@{
+    ViewData["Title"] = "Начало";
+}
+
+@* ===== HERO СЕКЦИЯ ===== *@
+<section class="hero-section">
+    <div class="hero-content">
+
+        <p class="hero-eyebrow anim-fade-down anim-delay-1">
+            Вашият надежден партньор за автомобилни части
+        </p>
+
+        <h1 class="hero-title anim-fade-up anim-delay-2">
+            🔧 Магазин за<br><span class="hero-accent">Авточасти</span>
+        </h1>
+
+        <p class="hero-subtitle anim-fade-in anim-delay-3">
+            Намерете оригинални части за вашия автомобил — бърза доставка, честни цени, експертно съдействие.
+        </p>
+
+        <div class="d-flex gap-3 justify-content-center flex-wrap anim-fade-up anim-delay-4">
+            <a asp-controller="Products" asp-action="Index"
+               class="btn btn-hero-primary btn-lg">
+                <i class="bi bi-grid-fill me-2"></i>Разгледай каталога
+            </a>
+            @if (!User.Identity!.IsAuthenticated)
+            {
+                <a asp-controller="Account" asp-action="Register"
+                   class="btn btn-hero-outline btn-lg">
+                    <i class="bi bi-person-plus me-2"></i>Регистрирай се безплатно
+                </a>
+            }
+        </div>
+
+        @* Малки доверие-бейджове *@
+        <div class="d-flex gap-4 justify-content-center flex-wrap mt-4 anim-fade-in anim-delay-5"
+             style="font-size: 0.82rem; color: rgba(255,255,255,0.55);">
+            <span><i class="bi bi-shield-check me-1" style="color: #4ade80;"></i>Оригинални части</span>
+            <span><i class="bi bi-truck me-1" style="color: #60a5fa;"></i>Доставка 24–48 ч.</span>
+            <span><i class="bi bi-award me-1" style="color: #fbbf24;"></i>Гаранция за качество</span>
+        </div>
+    </div>
+</section>
+
+@* ===== ПРЕДИМСТВА ===== *@
+<section class="py-5 mt-2">
+    <div class="text-center mb-5 anim-fade-up">
+        <h2 class="section-title">Защо да изберете нас?</h2>
+        <p class="mt-3" style="color: rgba(255,255,255,0.80); text-shadow: 1px 1px 4px rgba(0,0,0,0.70);">Трите причини, поради които хиляди клиенти ни се доверяват всеки ден</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4 anim-fade-up anim-delay-1">
+            <div class="feature-card card h-100 shadow-premium">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon mb-3">
+                        <i class="bi bi-patch-check-fill" style="color: #198754;"></i>
+                    </div>
+                    <h4 class="fw-bold">Оригинални части</h4>
+                    <p class="text-muted">
+                        Работим само с проверени доставчици и оригинални производители.
+                        Всяка част идва с гаранция за качество и автентичност.
+                    </p>
+                    <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill">
+                        <i class="bi bi-check-circle me-1"></i>Гарантирано качество
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 anim-fade-up anim-delay-2">
+            <div class="feature-card card h-100 shadow-premium">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon mb-3">
+                        <i class="bi bi-truck" style="color: var(--color-primary);"></i>
+                    </div>
+                    <h4 class="fw-bold">Бърза доставка</h4>
+                    <p class="text-muted">
+                        Поръчки, направени преди 14:00 ч., се изпращат същия ден.
+                        Доставка до всяка точка на страната за 24–48 часа.
+                    </p>
+                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill">
+                        <i class="bi bi-clock me-1"></i>До 48 часа навсякъде
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 anim-fade-up anim-delay-3">
+            <div class="feature-card card h-100 shadow-premium">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon mb-3">
+                        <i class="bi bi-tools" style="color: var(--color-accent);"></i>
+                    </div>
+                    <h4 class="fw-bold">Експертна помощ</h4>
+                    <p class="text-muted">
+                        Всяка авточаст включва подробно ръководство за монтаж.
+                        Нашият екип е на линия, за да отговори на всеки въпрос.
+                    </p>
+                    <span class="badge px-3 py-2 rounded-pill" style="background: rgba(232,93,4,0.12); color: var(--color-accent); border: 1px solid rgba(232,93,4,0.25);">
+                        <i class="bi bi-book me-1"></i>Ръководства за смяна
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* ===== ПРИЗИВ КЪМ ДЕЙСТВИЕ ===== *@
+<section class="cta-section rounded-4 p-5 my-4 text-center text-white anim-scale-in">
+    <i class="bi bi-lightning-charge-fill fs-1 mb-3 d-block" style="color: #ff9f4a;"></i>
+    <h3 class="fw-bold mb-2">Готови за поръчка?</h3>
+    <p class="mb-4 opacity-75 fs-5">Над 500 артикула на склад — намерете частта, от която се нуждаете.</p>
+    <a asp-controller="Products" asp-action="Index" class="btn btn-accent btn-lg px-5">
+        <i class="bi bi-grid me-2"></i>Виж всички авточасти
+    </a>
+</section>

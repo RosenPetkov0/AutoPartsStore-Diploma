@@ -1,0 +1,199 @@
+@model AutoPartsStore.Models.Product
+
+@{
+    ViewData["Title"] = Model.Name;
+    var eur = new System.Globalization.CultureInfo("de-DE");
+    var guideLines = Model.RepairGuide?
+        .Split('\n', System.StringSplitOptions.RemoveEmptyEntries | System.StringSplitOptions.TrimEntries)
+        .Where(l => !string.IsNullOrWhiteSpace(l))
+        .ToList();
+}
+
+@* ===== BREADCRUMB ===== *@
+<nav aria-label="breadcrumb" class="mb-4 anim-fade-down">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a asp-action="Index"><i class="bi bi-grid me-1"></i>Авточасти</a>
+        </li>
+        @if (!string.IsNullOrEmpty(Model.Category))
+        {
+            <li class="breadcrumb-item text-muted">@Model.Category</li>
+        }
+        <li class="breadcrumb-item active fw-semibold" aria-current="page">@Model.Name</li>
+    </ol>
+</nav>
+
+@* ===== ОСНОВНА ИНФОРМАЦИЯ: СНИМКА + ДЕТАЙЛИ ===== *@
+<div class="row g-4 mb-4">
+
+    @* --- Снимка --- *@
+    <div class="col-md-5 anim-slide-left">
+        <div class="card detail-section-card p-0 overflow-hidden" style="height: 380px;">
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <img src="~/@Model.ImageUrl"
+                     alt="@Model.Name"
+                     class="product-detail-img" />
+            }
+            else
+            {
+                <div class="w-100 h-100 d-flex flex-column align-items-center justify-content-center"
+                     style="background: linear-gradient(135deg, #f1f5f9, #e2e8f0); color: #94a3b8;">
+                    <i class="bi bi-image" style="font-size: 4rem;"></i>
+                    <span class="small mt-2">Няма снимка</span>
+                </div>
+            }
+        </div>
+    </div>
+
+    @* --- Информация --- *@
+    <div class="col-md-7 anim-slide-right">
+        <div class="card detail-section-card h-100">
+            <div class="card-body p-4 d-flex flex-column">
+
+                @* Категория *@
+                @if (!string.IsNullOrEmpty(Model.Category))
+                {
+                    <div class="mb-2">
+                        <span class="badge rounded-pill px-3 py-2"
+                              style="background: rgba(13,47,110,0.10); color: var(--color-primary); font-size: 0.8rem;">
+                            <i class="bi bi-tag me-1"></i>@Model.Category
+                        </span>
+                    </div>
+                }
+
+                @* Наименование *@
+                <h1 class="h3 fw-bold mb-3" style="color: var(--color-primary); line-height: 1.3;">
+                    @Model.Name
+                </h1>
+
+                @* Цена *@
+                <div class="mb-3 pb-3" style="border-bottom: 2px solid var(--color-border);">
+                    <div class="d-flex align-items-baseline gap-2">
+                        <span style="font-size: 2.4rem; font-weight: 800; color: var(--color-success); letter-spacing: -0.03em;">
+                            @Model.Price.ToString("C", eur)
+                        </span>
+                        <span class="text-muted small">с ДДС</span>
+                    </div>
+                </div>
+
+                @* Наличност *@
+                <div class="d-flex align-items-center gap-2 mb-4">
+                    @if (Model.StockQuantity > 0)
+                    {
+                        <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill fs-6">
+                            <i class="bi bi-check-circle-fill me-1"></i>В наличност
+                        </span>
+                        <span class="text-muted small">(@Model.StockQuantity бр. налични)</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-2 rounded-pill fs-6">
+                            <i class="bi bi-x-circle-fill me-1"></i>Изчерпан
+                        </span>
+                    }
+                </div>
+
+                @* Доверие-характеристики *@
+                <div class="row g-2 mb-4">
+                    <div class="col-6">
+                        <div class="d-flex align-items-center gap-2 p-2 rounded-2"
+                             style="background: var(--color-bg-subtle); font-size: 0.82rem; color: var(--color-text-muted);">
+                            <i class="bi bi-shield-check text-success"></i>
+                            <span>Оригинален продукт</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="d-flex align-items-center gap-2 p-2 rounded-2"
+                             style="background: var(--color-bg-subtle); font-size: 0.82rem; color: var(--color-text-muted);">
+                            <i class="bi bi-truck text-primary"></i>
+                            <span>Доставка 24–48 ч.</span>
+                        </div>
+                    </div>
+                </div>
+
+                @* Бутони *@
+                <div class="d-flex gap-2 flex-wrap mt-auto">
+                    @if (Model.StockQuantity > 0)
+                    {
+                        <a asp-controller="Cart" asp-action="AddToCart" asp-route-id="@Model.Id"
+                           class="btn btn-accent btn-lg flex-grow-1">
+                            <i class="bi bi-cart-plus me-2"></i>Добави в количката
+                        </a>
+                    }
+                    else
+                    {
+                        <button class="btn btn-secondary btn-lg flex-grow-1" disabled>
+                            <i class="bi bi-x-circle me-2"></i>Изчерпан
+                        </button>
+                    }
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Edit" asp-route-id="@Model.Id"
+                           class="btn btn-outline-primary">
+                            <i class="bi bi-pencil-square me-1"></i>Редактирай
+                        </a>
+                        <a asp-action="Delete" asp-route-id="@Model.Id"
+                           class="btn btn-outline-danger">
+                            <i class="bi bi-trash me-1"></i>Изтрий
+                        </a>
+                    }
+                </div>
+
+                @* Обратно *@
+                <div class="mt-3">
+                    <a asp-action="Index" class="text-decoration-none small"
+                       style="color: var(--color-text-muted);">
+                        <i class="bi bi-arrow-left me-1"></i>Обратно към каталога
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@* ===== ОПИСАНИЕ ===== *@
+@if (!string.IsNullOrEmpty(Model.Description))
+{
+    <div class="card detail-section-card mb-4 anim-fade-up anim-delay-1">
+        <div class="detail-section-header header-blue">
+            <i class="bi bi-file-text-fill section-icon"></i>
+            <span>Описание на продукта</span>
+        </div>
+        <div class="detail-section-body">
+            @Model.Description
+        </div>
+    </div>
+}
+
+@* ===== РЪКОВОДСТВО ЗА СМЯНА ===== *@
+@if (guideLines != null && guideLines.Count > 0)
+{
+    <div class="card detail-section-card mb-4 anim-fade-up anim-delay-2">
+        <div class="detail-section-header header-orange">
+            <i class="bi bi-wrench-adjustable section-icon"></i>
+            <span>Ръководство за смяна</span>
+            <span class="ms-auto badge rounded-pill"
+                  style="background: rgba(232,93,4,0.15); color: var(--color-accent); font-size: 0.75rem;">
+                @guideLines.Count стъпки
+            </span>
+        </div>
+        <div class="detail-section-body pb-2">
+            <p class="text-muted small mb-3">
+                <i class="bi bi-info-circle me-1"></i>
+                Следвайте стъпките внимателно. При съмнение се консултирайте с квалифициран механик.
+            </p>
+            <ol class="guide-steps">
+                @foreach (var step in guideLines)
+                {
+                    <li>@step</li>
+                }
+            </ol>
+        </div>
+    </div>
+}
+else if (string.IsNullOrEmpty(Model.Description) && (guideLines == null || guideLines.Count == 0))
+{
+    @* Ако и двете секции са празни, не показваме нищо *@
+}

@@ -1,0 +1,60 @@
+@model AutoPartsStore.Models.Product
+
+@{
+    ViewData["Title"] = "Изтриване: " + Model.Name;
+}
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index">Авточасти</a></li>
+        <li class="breadcrumb-item"><a asp-action="Details" asp-route-id="@Model.Id">@Model.Name</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Изтриване</li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card border-danger shadow-sm">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">Потвърждение за изтриване</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning d-flex align-items-center gap-2" role="alert">
+                    <span class="fs-4">⚠️</span>
+                    <span>Тази операция е необратима. Продуктът ще бъде изтрит завинаги.</span>
+                </div>
+
+                <dl class="row mb-4">
+                    <dt class="col-sm-4">Наименование</dt>
+                    <dd class="col-sm-8 fw-bold">@Model.Name</dd>
+
+                    @if (!string.IsNullOrEmpty(Model.Category))
+                    {
+                        <dt class="col-sm-4">Категория</dt>
+                        <dd class="col-sm-8">@Model.Category</dd>
+                    }
+
+                    <dt class="col-sm-4">Цена</dt>
+                    <dd class="col-sm-8 text-success fw-bold">@Model.Price.ToString("C", new System.Globalization.CultureInfo("de-DE"))</dd>
+
+                    <dt class="col-sm-4">Наличност</dt>
+                    <dd class="col-sm-8">@Model.StockQuantity бр.</dd>
+
+                    @if (!string.IsNullOrEmpty(Model.Description))
+                    {
+                        <dt class="col-sm-4">Описание</dt>
+                        <dd class="col-sm-8 text-muted">@Model.Description</dd>
+                    }
+                </dl>
+
+                <form asp-action="Delete">
+                    <input type="hidden" asp-for="Id" />
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger">Да, изтрий</button>
+                        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Отказ</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

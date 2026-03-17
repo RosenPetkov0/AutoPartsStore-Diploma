@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#e9ecef"/>
+  <rect x="1" y="1" width="398" height="298" fill="none" stroke="#dee2e6" stroke-width="2" rx="8"/>
+  <!-- gear icon -->
+  <g transform="translate(200,130)" fill="#adb5bd">
+    <path d="M0-42a7 7 0 0 1 7 7v7h7a7 7 0 0 1 0 14h-7v7a7 7 0 0 1-14 0v-7h-7a7 7 0 0 1 0-14h7v-7a7 7 0 0 1 7-7z" opacity="0.4"/>
+    <circle cx="0" cy="0" r="26" fill="none" stroke="#adb5bd" stroke-width="10"/>
+    <circle cx="0" cy="0" r="10" fill="#adb5bd"/>
+    <!-- teeth -->
+    <rect x="-5" y="-42" width="10" height="16" rx="3"/>
+    <rect x="-5" y="26"  width="10" height="16" rx="3"/>
+    <rect x="26"  y="-5" width="16" height="10" rx="3"/>
+    <rect x="-42" y="-5" width="16" height="10" rx="3"/>
+    <rect x="14" y="-38" width="10" height="16" rx="3" transform="rotate(45 19,-30)"/>
+    <rect x="-24" y="22" width="10" height="16" rx="3" transform="rotate(45 -19,30)"/>
+    <rect x="22"  y="14" width="16" height="10" rx="3" transform="rotate(45 30,19)"/>
+    <rect x="-38" y="-24" width="16" height="10" rx="3" transform="rotate(45 -30,-19)"/>
+  </g>
+  <text x="200" y="210" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif"
+        font-size="15" fill="#adb5bd" font-weight="600">Няма снимка</text>
+</svg>

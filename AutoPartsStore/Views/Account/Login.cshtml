@@ -1,0 +1,54 @@
+@model AutoPartsStore.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "Вход";
+    var returnUrl = ViewData["ReturnUrl"] as string;
+}
+
+<div class="auth-card-wrapper">
+    <div class="auth-card card">
+        <div class="auth-card-header" style="background: linear-gradient(135deg, #0f0f0f, #1a1a2e);">
+            <span class="auth-icon">🔐</span>
+            <h4 class="mb-0 text-white fw-bold">Вход в системата</h4>
+            <p class="text-white-50 small mt-1 mb-0">Добре дошли обратно!</p>
+        </div>
+        <div class="card-body">
+            <form asp-action="Login" asp-route-returnUrl="@returnUrl" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small" role="alert"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">Имейл адрес</label>
+                    <input asp-for="Email" class="form-control" type="email"
+                           placeholder="example@mail.com" autocomplete="email" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label">Парола</label>
+                    <input asp-for="Password" class="form-control" type="password"
+                           placeholder="••••••" autocomplete="current-password" />
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4 form-check">
+                    <input asp-for="RememberMe" class="form-check-input" type="checkbox" />
+                    <label asp-for="RememberMe" class="form-check-label text-muted">Запомни ме</label>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary btn-lg fw-semibold">Влез в акаунта</button>
+                </div>
+            </form>
+        </div>
+        <div class="card-footer">
+            Нямате акаунт?
+            <a asp-action="Register" class="fw-semibold text-decoration-none" style="color: var(--color-primary);">
+                Регистрирайте се безплатно →
+            </a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,934 @@
+/* ============================================================
+   DESIGN SYSTEM – CSS CUSTOM PROPERTIES
+   ============================================================ */
+:root {
+  /* Цветова палитра */
+  --color-primary:        #0d2f6e;   /* Тъмно синьо – навигация, хедъри */
+  --color-primary-hover:  #09214f;
+  --color-accent:         #e85d04;   /* Autodoc оранжево – CTA бутони, акценти */
+  --color-accent-hover:   #c94e00;
+  --color-accent-light:   rgba(232, 93, 4, 0.10);
+  --color-success:        #198754;
+  --color-surface:        #ffffff;
+  --color-text:           #1e293b;
+  --color-text-muted:     #64748b;
+  --color-border:         #e2e8f0;
+  --color-bg-subtle:      #f8fafc;
+
+  /* Сенки */
+  --shadow-xs:  0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-sm:  0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md:  0 4px 20px rgba(0, 0, 0, 0.11);
+  --shadow-lg:  0 8px 40px rgba(0, 0, 0, 0.16);
+  --shadow-xl:  0 16px 64px rgba(0, 0, 0, 0.22);
+
+  /* Радиуси */
+  --radius-sm:  8px;
+  --radius-md:  12px;
+  --radius-lg:  16px;
+  --radius-xl:  24px;
+
+  /* Преходи */
+  --transition: 0.25s ease;
+  --transition-slow: 0.4s ease;
+}
+
+/* ============================================================
+   BASE – ШРИФТ Inter + ГАРАЖЕН ФОН
+   ============================================================ */
+html {
+  font-size: 14px;
+  scroll-behavior: smooth;
+}
+
+@media (min-width: 768px) {
+  html { font-size: 16px; }
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  background-color: #0a1f4e;
+  background-image: url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=1920&q=70&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  color: var(--color-text);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Замъгляване на фона */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=1920&q=70&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  filter: blur(5px) brightness(0.42);
+  z-index: -1;
+}
+
+.container.flex-grow-1 {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================================
+   KEYFRAME АНИМАЦИИ
+   ============================================================ */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Utility класове за анимации */
+.anim-fade-up          { animation: fadeInUp   0.6s ease both; }
+.anim-fade-down        { animation: fadeInDown 0.5s ease both; }
+.anim-fade-in          { animation: fadeIn     0.6s ease both; }
+.anim-slide-left       { animation: slideInLeft  0.6s ease both; }
+.anim-slide-right      { animation: slideInRight 0.6s ease both; }
+.anim-scale-in         { animation: scaleIn    0.5s ease both; }
+
+.anim-delay-1 { animation-delay: 0.1s; }
+.anim-delay-2 { animation-delay: 0.2s; }
+.anim-delay-3 { animation-delay: 0.35s; }
+.anim-delay-4 { animation-delay: 0.5s; }
+.anim-delay-5 { animation-delay: 0.65s; }
+.anim-delay-6 { animation-delay: 0.8s; }
+
+/* ============================================================
+   FOCUS STYLES
+   ============================================================ */
+.btn:focus, .btn:active:focus,
+.form-control:focus, .form-check-input:focus,
+.form-select:focus {
+  box-shadow: 0 0 0 3px rgba(232, 93, 4, 0.25);
+  outline: none;
+}
+
+/* ============================================================
+   ЗАГЛАВИЯ – ТЪМНО СИНИ
+   ============================================================ */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* Hero и CTA секциите имат бели заглавия */
+.hero-section h1, .hero-section h2, .hero-section .hero-title,
+.cta-section h1, .cta-section h2, .cta-section h3 {
+  color: #fff !important;
+}
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+.card {
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+  background-color: var(--color-surface);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.card-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-md) var(--radius-md) 0 0 !important;
+  background-color: var(--color-primary) !important;
+  color: #ffffff !important;
+}
+
+.card-header h1, .card-header h2, .card-header h3,
+.card-header h4, .card-header h5, .card-header h6,
+.card-header .fw-bold {
+  color: #ffffff !important;
+  text-shadow: none !important;
+}
+
+.card-footer {
+  border-top: 1px solid var(--color-border);
+  border-radius: 0 0 var(--radius-md) var(--radius-md) !important;
+  background-color: transparent !important;
+}
+
+/* ============================================================
+   PRODUCT CARD
+   ============================================================ */
+.product-card {
+  overflow: hidden;
+}
+
+.product-card .product-img-wrap {
+  overflow: hidden;
+  height: 220px;
+  background-color: #ffffff;
+  padding: 10px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.product-card .product-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform var(--transition-slow);
+}
+
+.product-card:hover .product-img-wrap img {
+  transform: scale(1.06);
+}
+
+.product-card .product-img-placeholder {
+  height: 220px;
+  background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+  color: var(--color-text-muted);
+}
+
+.product-price {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--color-success);
+  letter-spacing: -0.02em;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn {
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
+  transition: background-color var(--transition),
+              border-color var(--transition),
+              transform var(--transition),
+              box-shadow var(--transition);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+/* Основен тъмно-синьо бутон */
+.btn-primary {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+  color: #fff;
+}
+
+.btn-outline-primary {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+.btn-outline-primary:hover {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+/* Оранжев акцент бутон */
+.btn-accent {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(232, 93, 4, 0.30);
+}
+.btn-accent:hover {
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(232, 93, 4, 0.40);
+  transform: translateY(-2px);
+}
+
+.btn-outline-accent {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background: transparent;
+}
+.btn-outline-accent:hover {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+}
+
+/* ============================================================
+   DASHBOARD METRIC CARDS
+   ============================================================ */
+.metric-card {
+  border-radius: var(--radius-md) !important;
+  border: 1px solid var(--color-border) !important;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.metric-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.metric-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--color-primary);
+  margin-bottom: 0.3rem;
+}
+
+.metric-value {
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 0.2rem;
+  letter-spacing: -0.03em;
+}
+
+.metric-sub {
+  font-size: 0.78rem;
+  margin-bottom: 0;
+  color: var(--color-text-muted);
+}
+
+.metric-icon {
+  font-size: 1.5rem;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   SEARCH BAR
+   ============================================================ */
+.search-bar {
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-sm) !important;
+  border: 1.5px solid var(--color-border) !important;
+  transition: box-shadow var(--transition);
+  background: #fff !important;
+}
+
+.search-bar:focus-within {
+  box-shadow: 0 0 0 3px rgba(232, 93, 4, 0.14), var(--shadow-sm) !important;
+  border-color: var(--color-accent) !important;
+}
+
+.search-bar .input-group-text {
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+  border: 1.5px solid var(--color-border);
+  border-right: none;
+  background: #fff;
+}
+
+.search-bar .input-group .form-control {
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  border: 1.5px solid var(--color-border);
+  border-left: none;
+}
+
+.search-bar .input-group .form-control:focus {
+  border-color: var(--color-accent);
+  box-shadow: none;
+}
+
+.search-bar .input-group:focus-within .input-group-text {
+  border-color: var(--color-accent);
+}
+
+/* ============================================================
+   FORM CONTROLS
+   ============================================================ */
+.form-control, .form-select {
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-border);
+  padding: 0.65rem 0.9rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  background-color: var(--color-bg-subtle);
+  color: var(--color-text);
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--color-accent);
+  background-color: var(--color-surface);
+  box-shadow: 0 0 0 3px rgba(232, 93, 4, 0.15);
+}
+
+textarea.form-control {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.6;
+}
+
+.form-label {
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--color-text);
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.01em;
+}
+
+/* ============================================================
+   AUTH CARD (Login / Register)
+   ============================================================ */
+.auth-card-wrapper {
+  min-height: calc(100vh - 160px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-xl) !important;
+  overflow: hidden;
+}
+
+.auth-card .auth-card-header {
+  padding: 1.75rem 2rem 1.5rem;
+  text-align: center;
+  background: linear-gradient(135deg, var(--color-primary), #1a4a9e) !important;
+}
+
+.auth-card .auth-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.auth-card .card-body {
+  padding: 2rem;
+}
+
+.auth-card .card-footer {
+  padding: 1rem 2rem;
+  text-align: center;
+  font-size: 0.9rem;
+  background-color: var(--color-bg-subtle) !important;
+}
+
+/* ============================================================
+   NAVBAR – ТЪМНО СИН
+   ============================================================ */
+.navbar {
+  background: linear-gradient(135deg, #0d2f6e 0%, #091e4a 100%) !important;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.45);
+  position: relative;
+  z-index: 100;
+}
+
+.navbar-brand {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #fff !important;
+}
+
+.nav-link {
+  font-weight: 500;
+  font-size: 0.92rem;
+  transition: color var(--transition), background-color var(--transition);
+  padding: 0.45rem 0.8rem !important;
+  border-radius: var(--radius-sm);
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.navbar-dark .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.10);
+  color: #fff !important;
+}
+
+.nav-link-cart {
+  color: #ff9f4a !important;
+  font-weight: 700;
+}
+
+.nav-link-cart:hover {
+  color: #ffbd80 !important;
+  background-color: rgba(255, 159, 74, 0.12) !important;
+}
+
+/* ============================================================
+   FOOTER – ТЪМНО СИН
+   ============================================================ */
+.footer {
+  background: linear-gradient(135deg, #091e4a 0%, #0d2f6e 100%) !important;
+  color: rgba(255, 255, 255, 0.75) !important;
+  border: none !important;
+  margin-top: 3rem;
+  padding: 1.5rem 0;
+  text-align: center;
+  font-size: 0.88rem;
+  position: relative;
+  z-index: 1;
+}
+
+.footer strong {
+  color: #fff !important;
+  font-weight: 700;
+}
+
+.footer a {
+  color: #ff9f4a;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+  color: #ffbd80;
+}
+
+/* ============================================================
+   SECTION UTILITIES
+   ============================================================ */
+.section-title {
+  font-size: 1.85rem;
+  font-weight: 800;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.55rem;
+  color: var(--color-primary);
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-accent), #ff9800);
+  border-radius: 2px;
+}
+
+.shadow-premium {
+  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-lg) !important;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.shadow-premium:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.feature-icon {
+  font-size: 2.8rem;
+  line-height: 1;
+}
+
+/* ============================================================
+   HERO СЕКЦИЯ
+   ============================================================ */
+.hero-section {
+  position: relative;
+  min-height: 560px;
+  background: linear-gradient(
+    135deg,
+    rgba(9, 30, 74, 0.90) 0%,
+    rgba(13, 47, 110, 0.82) 50%,
+    rgba(9, 30, 74, 0.88) 100%
+  );
+  margin: -1rem -12px 0;
+  padding: 5.5rem 1.5rem;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(232, 93, 4, 0.10) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 20%, rgba(100, 150, 255, 0.10) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.hero-overlay {
+  display: none;
+}
+
+.hero-content {
+  max-width: 720px;
+  z-index: 1;
+  position: relative;
+}
+
+.hero-eyebrow {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.58);
+  margin-bottom: 1rem;
+}
+
+.hero-title {
+  font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.12;
+  margin-bottom: 1.25rem;
+  color: #fff;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.5);
+}
+
+.hero-accent {
+  color: #ff9f4a;
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.75);
+  max-width: 540px;
+  margin: 0 auto 2.25rem;
+  line-height: 1.75;
+}
+
+/* Hero бутони – оранжеви */
+.btn-hero-primary {
+  background: linear-gradient(135deg, var(--color-accent), #ff8c42);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  border: none;
+  border-radius: 50px;
+  padding: 0.85rem 2.5rem;
+  box-shadow: 0 6px 24px rgba(232, 93, 4, 0.40);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-hero-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 32px rgba(232, 93, 4, 0.55);
+  color: #fff;
+  background: linear-gradient(135deg, #c94e00, var(--color-accent));
+}
+
+.btn-hero-outline {
+  background: transparent;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50px;
+  padding: 0.85rem 2.5rem;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.btn-hero-outline:hover {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.80);
+  color: #fff;
+}
+
+/* ============================================================
+   CTA СЕКЦИЯ
+   ============================================================ */
+.cta-section {
+  background: linear-gradient(135deg, #091e4a 0%, #0d2f6e 100%);
+  box-shadow: var(--shadow-lg);
+  color: #fff;
+}
+
+/* ============================================================
+   ТАБЛИЦА
+   ============================================================ */
+.table th {
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+/* ============================================================
+   BADGES
+   ============================================================ */
+.badge {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-size: 0.78rem;
+}
+
+/* ============================================================
+   BREADCRUMB
+   ============================================================ */
+.breadcrumb {
+  font-size: 0.86rem;
+}
+
+.breadcrumb-item,
+.breadcrumb-item a {
+  color: #ffffff !important;
+  text-decoration: none;
+  font-weight: 500;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+.breadcrumb-item a:hover {
+  color: var(--color-accent) !important;
+}
+
+.breadcrumb-item.active {
+  color: #e0e0e0 !important;
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+  color: #ffffff !important;
+}
+
+/* ============================================================
+   PRODUCT DETAILS СЕКЦИИ
+   ============================================================ */
+.detail-section-card {
+  border: none !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: box-shadow var(--transition);
+}
+
+.detail-section-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.detail-section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 1.1rem 1.5rem;
+  border-bottom: 2px solid transparent;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.detail-section-header.header-blue {
+  background: linear-gradient(135deg, rgba(13, 47, 110, 0.06), rgba(13, 47, 110, 0.03));
+  border-bottom-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.detail-section-header.header-orange {
+  background: linear-gradient(135deg, rgba(232, 93, 4, 0.07), rgba(232, 93, 4, 0.03));
+  border-bottom-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.detail-section-header .section-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.detail-section-body {
+  padding: 1.4rem 1.5rem;
+  background: #fff;
+  color: var(--color-text);
+  line-height: 1.75;
+  font-size: 0.97rem;
+}
+
+/* Стъпки в ръководството за смяна */
+.guide-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: guide-counter;
+}
+
+.guide-steps li {
+  counter-increment: guide-counter;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.guide-steps li:last-child {
+  border-bottom: none;
+}
+
+.guide-steps li::before {
+  content: counter(guide-counter);
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  background: var(--color-accent);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.1rem;
+}
+
+/* ============================================================
+   FORM FLOATING PLACEHOLDER FIXES
+   ============================================================ */
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+/* ============================================================
+   ЧЕТЛИВОСТ ВЪРХУ ТЪМЕН ФОН
+   Заглавия и текст извън .card → бели + text-shadow
+   Вътре в .card → нулиране обратно към тъмно
+   ============================================================ */
+
+/* --- Заглавия върху тъмния гараж фон --- */
+main h1, main h2, main h3,
+main h4, main h5, main h6 {
+  color: #ffffff !important;
+  text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.85);
+}
+
+/* --- Параграфи и мutед текст върху тъмния фон --- */
+main p {
+  color: rgba(255, 255, 255, 0.90);
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.70);
+}
+
+main .text-muted {
+  color: rgba(255, 255, 255, 0.68) !important;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.60);
+}
+
+/* --- Нулиране вътре в .card (бял фон) --- */
+.card,
+.card * {
+  text-shadow: none !important;
+}
+
+.card h1, .card h2, .card h3,
+.card h4, .card h5, .card h6 {
+  color: var(--color-primary) !important;
+}
+
+.card p {
+  color: var(--color-text) !important;
+}
+
+.card .text-muted,
+.card .small,
+.card small,
+.card .form-text {
+  color: var(--color-text-muted) !important;
+}
+
+/* Hero и CTA заглавията вече са бели – потвърждаваме */
+.hero-section h1,
+.hero-section .hero-title {
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.65), 1px 1px 5px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* section-title underline да остане видим */
+.section-title::after {
+  text-shadow: none;
+}
+
+/* ============================================================
+   СНИМКА В ДЕТАЙЛИ НА ПРОДУКТА
+   ============================================================ */
+.product-detail-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background-color: #ffffff;
+  border-radius: 8px;
+}

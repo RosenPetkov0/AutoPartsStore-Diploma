@@ -1,0 +1,61 @@
+@model AutoPartsStore.Models.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Регистрация";
+}
+
+<div class="auth-card-wrapper">
+    <div class="auth-card card">
+        <div class="auth-card-header" style="background: linear-gradient(135deg, #0f3460, #16213e);">
+            <span class="auth-icon">🚀</span>
+            <h4 class="mb-0 text-white fw-bold">Създаване на акаунт</h4>
+            <p class="text-white-50 small mt-1 mb-0">Безплатна регистрация за секунди</p>
+        </div>
+        <div class="card-body">
+            <form asp-action="Register" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small" role="alert"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">
+                        Имейл адрес <span class="text-danger">*</span>
+                    </label>
+                    <input asp-for="Email" class="form-control" type="email"
+                           placeholder="example@mail.com" autocomplete="email" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label">
+                        Парола <span class="text-danger">*</span>
+                    </label>
+                    <input asp-for="Password" class="form-control" type="password"
+                           placeholder="Поне 6 символа" autocomplete="new-password" />
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="ConfirmPassword" class="form-label">
+                        Потвърди паролата <span class="text-danger">*</span>
+                    </label>
+                    <input asp-for="ConfirmPassword" class="form-control" type="password"
+                           placeholder="Повтори паролата" autocomplete="new-password" />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary btn-lg fw-semibold">Регистрирай се</button>
+                </div>
+            </form>
+        </div>
+        <div class="card-footer">
+            Вече имате акаунт?
+            <a asp-action="Login" class="fw-semibold text-decoration-none" style="color: var(--color-primary);">
+                Влезте тук →
+            </a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

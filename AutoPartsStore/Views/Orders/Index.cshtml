@@ -1,0 +1,67 @@
+@model IEnumerable<AutoPartsStore.Models.Order>
+
+@{
+    ViewData["Title"] = "Управление на поръчки";
+    var eur = new System.Globalization.CultureInfo("de-DE");
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h2 mb-0">📦 Поръчки</h1>
+    <span class="badge bg-secondary fs-6">Общо: @Model.Count() поръчки</span>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Все още няма регистрирани поръчки.</div>
+}
+else
+{
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th class="ps-3">№</th>
+                        <th>Клиент</th>
+                        <th class="text-center">Дата</th>
+                        <th class="text-center">Сума</th>
+                        <th class="text-center">Статус</th>
+                        <th class="text-center">Действие</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var order in Model)
+                    {
+                        <tr>
+                            <td class="ps-3 fw-bold">#@order.Id</td>
+                            <td class="text-muted small">@(order.User?.Email ?? "—")</td>
+                            <td class="text-center text-muted small">
+                                @order.OrderDate.ToLocalTime().ToString("dd.MM.yyyy HH:mm")
+                            </td>
+                            <td class="text-center fw-bold text-success">
+                                @order.TotalAmount.ToString("C", eur)
+                            </td>
+                            <td class="text-center">
+                                @{
+                                    var badgeClass = order.Status switch
+                                    {
+                                        "Очаквана"      => "bg-warning text-dark",
+                                        "Обработва се"  => "bg-info text-dark",
+                                        "Изпратена"     => "bg-primary",
+                                        "Завършена"     => "bg-success",
+                                        _               => "bg-secondary"
+                                    };
+                                }
+                                <span class="badge @badgeClass">@order.Status</span>
+                            </td>
+                            <td class="text-center">
+                                <a asp-action="Details" asp-route-id="@order.Id"
+                                   class="btn btn-outline-primary btn-sm">Детайли</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
